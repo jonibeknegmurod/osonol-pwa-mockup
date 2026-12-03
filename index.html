@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Osonbor</title>
+<meta name="description" content="Taksi, yetkazish, ovqat va aviachipta narxlarini bitta ilovada solishtiring. Interaktiv demo.">
+<meta name="theme-color" content="#F6F6F4">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Osonbor">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="preload" href="fonts/onest-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="screens.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="fonts/onest.css">
+<link rel="stylesheet" href="kit/osonbor.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="osb">
+<div id="desk" hidden>
+  <div class="desk-panel">
+    <span class="logo"><span class="mk"></span>osonbor</span>
+    <h1>Interaktiv demo</h1>
+    <p>Taksi, yetkazish, ovqat va aviachipta narxlarini bitta ilovada solishtiring. Bu mahsulot prototipi: ma’lumotlar demo, tugmalar ishlaydi.</p>
+    <div class="desk-flows" id="flows"></div>
+    <div class="desk-install">
+      <button type="button" id="deskInstall" class="btn btn-primary btn-md" hidden>Kompyuterga o‘rnatish</button>
+      <p class="desk-hint">Telefonda oching va “Bosh ekranga qo‘shish”ni tanlang: ilova sifatida ishlaydi, internetsiz ham.</p>
+      <p class="desk-url" id="deskUrl"></p>
+    </div>
+  </div>
+</div>
+<div id="device">
+  <div id="stage" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="installTip" hidden>
+    <span class="logo"><span class="mk"></span></span>
+    <div class="it-text">
+      <b>Osonbor’ni o‘rnating</b>
+      <span id="itBody">Bosh ekrandan ilova kabi ochiladi, internetsiz ham ishlaydi.</span>
+    </div>
+    <button type="button" id="itGo" class="btn btn-primary btn-sm">O‘rnatish</button>
+    <button type="button" id="itClose" class="it-x" aria-label="Yopish"><span class="ic ic-close s18"></span></button>
+  </div>
+</div>
+<noscript>Osonbor ishlashi uchun JavaScript yoqilgan bo‘lishi kerak.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

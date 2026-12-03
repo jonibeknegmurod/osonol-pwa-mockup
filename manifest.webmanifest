@@ -1,0 +1,88 @@
+{
+ "name": "Osonbor — narxlarni solishtiring",
+ "short_name": "Osonbor",
+ "description": "Taksi, yetkazish, ovqat va aviachipta narxlarini bitta ilovada solishtiring. Interaktiv demo.",
+ "lang": "uz",
+ "dir": "ltr",
+ "id": "./",
+ "start_url": "./?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone"
+ ],
+ "orientation": "portrait",
+ "background_color": "#F6F6F4",
+ "theme_color": "#F6F6F4",
+ "categories": [
+  "travel",
+  "food",
+  "shopping"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Taksi",
+   "short_name": "Taksi",
+   "url": "./#/Qidiruv",
+   "icons": [
+    {
+     "src": "icons/sc-taxi.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Yetkazish",
+   "short_name": "Yetkazish",
+   "url": "./#/YetkazishBosh",
+   "icons": [
+    {
+     "src": "icons/sc-dost.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Ovqat",
+   "short_name": "Ovqat",
+   "url": "./#/OvqatBosh",
+   "icons": [
+    {
+     "src": "icons/sc-food.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Aviachipta",
+   "short_name": "Aviachipta",
+   "url": "./#/AviaBosh",
+   "icons": [
+    {
+     "src": "icons/sc-avia.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

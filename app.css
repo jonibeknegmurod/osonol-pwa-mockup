@@ -1,0 +1,67 @@
+/* Osonbor PWA qobig'i: ekranlar kit/osonbor.css dan, bu fayl faqat ilova muhitini beradi */
+html, body { margin: 0; height: 100%; background: #F6F6F4; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; font-family: "Onest", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+input, textarea { user-select: text; -webkit-user-select: text; }
+a, button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+
+#device { position: absolute; inset: 0; overflow: hidden; background: var(--app-bg, #F6F6F4); }
+#stage { position: absolute; left: 0; top: 0; width: 390px; height: var(--h, 844px); transform-origin: 0 0; overflow: hidden; contain: strict; }
+.layer { position: absolute; inset: 0; overflow: hidden; background: #F6F6F4; will-change: transform; }
+.layer[hidden] { display: none; }
+.layer > .host, .dc-import { width: 100%; height: 100%; }
+.layer .screen { height: var(--h, 844px) !important; }
+.layer .osb.screen.dark { background: var(--bg); }
+.layer .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 50; }
+
+/* bosilgan holat: native ilovadagi kabi */
+.layer a:active, .layer button:active { opacity: .72; transition: opacity 0s; }
+.layer .btn:active, .layer .tile:active, .layer .offer:active, .layer .hero-offer:active, .layer .card:active { transform: scale(.98); opacity: 1; }
+.layer a, .layer button { transition: opacity .18s, transform .18s; }
+
+/* toast */
+#toast { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); transform: translateX(-50%); z-index: 200; max-width: min(360px, 90vw);
+  background: #0E0F12; color: #fff; font: 600 14px/19px "Onest", sans-serif; padding: 12px 16px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); text-align: center; }
+#toast.show { animation: tIn .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes tIn { from { opacity: 0; transform: translate(-50%, -12px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+/* o'rnatish taklifi */
+#installTip { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); z-index: 150;
+  display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 12px; border-radius: 22px; background: #fff; color: #0E0F12;
+  box-shadow: 0 16px 40px rgba(14,15,18,.22); font-family: "Onest", sans-serif; animation: tIn .4s cubic-bezier(.2,.8,.2,1) both; }
+#installTip .logo .mk { width: 40px; height: 40px; border-radius: 12px; transform: none; }
+#installTip .logo .mk::before { left: 9px; top: 9px; width: 22px; height: 22px; border-width: 4.5px; }
+#installTip .logo .mk::after { right: 7px; bottom: 7px; width: 9px; height: 9px; }
+.it-text { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 13px; line-height: 18px; color: #646A73; }
+.it-text b { font-size: 15px; color: #0E0F12; }
+.it-x { width: 36px; height: 36px; border: 0; background: transparent; color: #646A73; display: inline-flex; align-items: center; justify-content: center; }
+#installTip .btn-sm { height: 40px; }
+
+/* kompyuterda: telefon ramkasi + taqdimot paneli */
+body.desk { background: #ECEDE9; }
+body.desk #device { inset: auto; left: var(--dx); top: var(--dy); width: calc(390px * var(--s)); height: calc(var(--h) * var(--s));
+  border-radius: calc(48px * var(--s)); box-shadow: 0 0 0 calc(11px * var(--s)) #0E0F12, 0 0 0 calc(12px * var(--s)) #2A2D33, 0 40px 90px rgba(14,15,18,.28); }
+#desk { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; }
+.desk-panel { width: 360px; padding: 0 0 0 56px; font-family: "Onest", sans-serif; color: #0E0F12; }
+.desk-panel h1 { font: 800 40px/46px "Onest", sans-serif; letter-spacing: -1.2px; margin: 22px 0 10px; }
+.desk-panel p { font: 450 16px/24px "Onest", sans-serif; color: #3D4148; margin: 0; }
+.desk-flows { display: grid; gap: 8px; margin: 28px 0; }
+.desk-flows button { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px 0 8px; border: 0; border-radius: 18px; background: #fff;
+  font: 650 15px "Onest", sans-serif; color: #0E0F12; text-align: left; box-shadow: 0 1px 2px rgba(14,15,18,.06); }
+.desk-flows button:hover { box-shadow: 0 0 0 1.5px #0E0F12; }
+.desk-flows button .svc-ic { width: 40px; height: 40px; border-radius: 12px; }
+.desk-flows button small { margin-left: auto; font: 500 13px "Onest", sans-serif; color: #646A73; }
+.desk-install { display: grid; gap: 10px; }
+.desk-hint { font-size: 14px !important; line-height: 20px !important; color: #646A73 !important; }
+.desk-url { font: 600 13px/18px ui-monospace, Menlo, monospace !important; color: #0E0F12 !important; word-break: break-all; }
+
+/* yuklanish (birinchi kirish) */
+.boot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.boot .mk { width: 72px; height: 72px; border-radius: 24px; background: #0E0F12; position: relative; animation: bp 1.4s ease-in-out infinite; }
+.boot .mk::before { content: ""; position: absolute; left: 17px; top: 17px; width: 38px; height: 38px; border-radius: 99px; border: 8px solid #C4F03A; box-sizing: border-box; }
+@keyframes bp { 50% { transform: scale(.94); } }
+
+@media (prefers-reduced-motion: reduce) { .layer * { animation-duration: .01ms !important; } }
+.layer .host > div[style*="844px"] { height: 100% !important; }
+#installTip[hidden], #toast[hidden], #desk[hidden], .desk-install [hidden] { display: none !important; }
